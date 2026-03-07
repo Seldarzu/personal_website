@@ -47,7 +47,7 @@ export const ContactForm = () => {
 
                             <div className="pt-6">
                                 <a
-                                    href="/Arzu_Selda_Avci_CV_Updated.pdf"
+                                    href="/Arzu_Selda_Avcı_cv_last_07_03.pdf"
                                     download
                                     className="inline-flex items-center gap-4 px-10 py-5 border border-white/20 rounded-full uppercase tracking-widest text-xs font-bold hover:bg-white/10 transition-all"
                                 >
