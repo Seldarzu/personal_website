@@ -1,0 +1,290 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
+
+@theme {
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  --color-accent: #8a5cff;
+  --color-muted: rgba(255, 255, 255, 0.6);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-glass: rgba(255, 255, 255, 0.03);
+}
+
+:root {
+  --spark-color: #8a5cff;
+}
+
+.force-black {
+  color: #000000 !important;
+}
+
+.force-black-muted {
+  color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+html,
+body {
+  background: transparent;
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+/* Glassmorphism Utility */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hero Typography */
+.hero-title {
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.reveal-text {
+  animation: reveal 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+@keyframes reveal {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+section {
+  min-height: 100vh;
+  padding: 120px 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section-num {
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  margin-bottom: 3rem;
+  letter-spacing: -0.02em;
+}
+
+/* ─── Tech Logo Marquee Band ─────────────────────────────────────── */
+
+/* The band is compact — override the global section rule */
+section[aria-label="Technologies I use"] {
+  min-height: unset !important;
+  padding: 0 !important;
+  display: block !important;
+}
+
+/* SimpleIcons SVGs are black — invert for dark background */
+.tech-logo-img {
+  filter: invert(1) grayscale(1) brightness(1.1) contrast(1.15);
+  opacity: 0.65;
+  transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+  will-change: opacity, transform;
+}
+
+.tech-logo-img:hover {
+  opacity: 1;
+  filter: invert(1) brightness(1.2) contrast(1.2) drop-shadow(0 0 6px rgba(255, 255, 255, 0.18));
+  transform: scale(1.08);
+}
+
+/* Reduced-motion fallback logos */
+.tech-logo-static {
+  filter: invert(1) grayscale(1) brightness(1.1) contrast(1.15);
+  opacity: 0.65;
+}
+
+/* ─── Folder explorer fade-in ─────────────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease forwards;
+}
+
+/* PDF Mode Utilities */
+
+.pdf-mode .pdf-hidden,
+.pdf-mode .hero-avatar-container {
+  display: none !important;
+}
+
+.pdf-mode {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  background-color: #030303 !important;
+  /* Restored: prevents white text from vanishing on lower pages */
+  position: relative !important;
+}
+
+/* Ensure background layers cover the entire document, not just viewport */
+.pdf-mode .bg-layer-pdf {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100vh;
+  /* z-index is NOT forced here to preserve relative layering from layout.tsx */
+}
+
+/* Relax backdrop filters for PDF - keeping them but being cautious */
+.pdf-mode .glass {
+  /* backdrop-filter: none !important; <-- REMOVED: Try to keep the blur */
+  /* -webkit-backdrop-filter: none !important; */
+  box-shadow: none !important;
+}
+
+/* Force animations and transitions to stop immediately for a clean capture */
+.pdf-mode * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* --- PDF Spacing Adjustments (About Me and beyond) --- */
+/* Reduce the massive top/bottom padding on sections to compact the PDF */
+.pdf-mode section:not(#home) {
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
+  min-height: auto !important;
+}
+
+/* Reduce margins on section numbers (e.g., / 01 - About Me) */
+.pdf-mode .section-num {
+  margin-bottom: 1rem !important;
+  margin-top: 0 !important;
+}
+
+/* Reduce large margin-tops on content blocks inside sections */
+.pdf-mode section:not(#home) .mt-12,
+.pdf-mode section:not(#home) .mt-20 {
+  margin-top: 1.5rem !important;
+}
+
+.pdf-mode section:not(#home) .mb-20 {
+  margin-bottom: 2rem !important;
+}
+
+/* Prevent project blocks from splitting across pages */
+.pdf-mode .pdf-project-container {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  margin-bottom: 4rem !important;
+}
+
+/* --- BUG #1 FIX: Hero Title Visibility --- */
+.pdf-mode .hero-title,
+.pdf-mode .hero-title * {
+  color: #ffffff !important;
+  position: relative !important;
+  z-index: 9999 !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  clip-path: none !important;
+  transform: none !important;
+}
+
+/* Ensure no container clips it */
+.pdf-mode section#home,
+.pdf-mode section#home>div {
+  overflow: visible !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* --- BUG #2 FIX: PDF Orientation (Portrait) --- */
+@page {
+  size: A4 portrait;
+  margin: 12mm 10mm;
+}
+
+@media print {
+
+  html,
+  body {
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  .pdf-mode {
+    transform: none !important;
+    writing-mode: horizontal-tb !important;
+  }
+}
