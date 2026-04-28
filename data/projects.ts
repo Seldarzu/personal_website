@@ -21,6 +21,65 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
     {
+        id: "cryptoflow",
+        titleEn: "CryptoFlow Visual Pipeline",
+        titleTr: "KriptoFlow Görsel Pipeline",
+        images: [
+            "/assets/projects/cryptoflow/encryption_template.png",
+            "/assets/projects/cryptoflow/decryption_template.png",
+            "/assets/projects/cryptoflow/KAT_tests.png",
+        ],
+        files: [
+            { name: "encryption_template.png", url: "/assets/projects/cryptoflow/encryption_template.png" },
+            { name: "decryption_template.png", url: "/assets/projects/cryptoflow/decryption_template.png" },
+            { name: "KAT_tests.png", url: "/assets/projects/cryptoflow/KAT_tests.png" },
+        ],
+        readmePathEn: "/readmes/cryptoflow.en.md",
+        readmePathTr: "/readmes/cryptoflow.tr.md",
+    },
+    {
+        id: "arzu-travel-ai",
+        titleEn: "Seldarzu Travel AI",
+        titleTr: "Seldarzu Travel AI",
+        images: [
+            "/assets/projects/arzu-travel-ai/deep_search_feature.png",
+            "/assets/projects/arzu-travel-ai/deep_search_result.png",
+            "/assets/projects/arzu-travel-ai/first_research_page.png",
+            "/assets/projects/arzu-travel-ai/place_ranking_details_feature.png",
+        ],
+        files: [
+            { name: "deep_search_feature.png", url: "/assets/projects/arzu-travel-ai/deep_search_feature.png" },
+            { name: "deep_search_result.png", url: "/assets/projects/arzu-travel-ai/deep_search_result.png" },
+            { name: "first_research_page.png", url: "/assets/projects/arzu-travel-ai/first_research_page.png" },
+            { name: "place_ranking_details_feature.png", url: "/assets/projects/arzu-travel-ai/place_ranking_details_feature.png" },
+        ],
+        readmePathEn: "/readmes/arzu-travel-ai.en.md",
+        readmePathTr: "/readmes/arzu-travel-ai.tr.md",
+    },
+    {
+        id: "pinti",
+        titleEn: "Pinti Personal Finance",
+        titleTr: "Pinti Kişisel Finans",
+        images: [
+            "/assets/projects/pinti/landing_page_1.png",
+            "/assets/projects/pinti/dashboard.png",
+            "/assets/projects/pinti/analytics_feature.png",
+            "/assets/projects/pinti/budget_management_feature.png",
+            "/assets/projects/pinti/goals_feature.png",
+            "/assets/projects/pinti/transactions_feature.png",
+        ],
+        files: [
+            { name: "landing_page.png", url: "/assets/projects/pinti/landing_page_1.png" },
+            { name: "dashboard.png", url: "/assets/projects/pinti/dashboard.png" },
+            { name: "analytics.png", url: "/assets/projects/pinti/analytics_feature.png" },
+            { name: "budget.png", url: "/assets/projects/pinti/budget_management_feature.png" },
+            { name: "goals.png", url: "/assets/projects/pinti/goals_feature.png" },
+            { name: "transactions.png", url: "/assets/projects/pinti/transactions_feature.png" },
+        ],
+        readmePathEn: "/readmes/pinti.en.md",
+        readmePathTr: "/readmes/pinti.tr.md",
+    },
+    {
         id: "traffic-insurance",
         titleEn: "Traffic Insurance Platform",
         titleTr: "Trafik Sigortası Platformu",

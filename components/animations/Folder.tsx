@@ -81,15 +81,18 @@ interface FolderProps {
     size?: number;
     items?: ReactNode[];
     className?: string;
+    isOpen?: boolean;
 }
 
 /* ─── component ─────────────────────────────────────────────────────────── */
-const Folder = ({ color = "#5227FF", size = 1, items = [], className = "" }: FolderProps) => {
+const Folder = ({ color = "#5227FF", size = 1, items = [], className = "", isOpen }: FolderProps) => {
     const maxItems = 3;
     const papers: (ReactNode | null)[] = items.slice(0, maxItems);
     while (papers.length < maxItems) papers.push(null);
 
-    const [open, setOpen] = useState(false);
+    const [internalOpen, setInternalOpen] = useState(false);
+    const open = isOpen !== undefined ? isOpen : internalOpen;
+    
     const [paperOffsets, setPaperOffsets] = useState<{ x: number; y: number }[]>(
         Array.from({ length: maxItems }, () => ({ x: 0, y: 0 }))
     );
@@ -100,8 +103,10 @@ const Folder = ({ color = "#5227FF", size = 1, items = [], className = "" }: Fol
     const paper3 = "#ffffff";
 
     const handleClick = () => {
-        setOpen((prev) => !prev);
-        if (open) setPaperOffsets(Array.from({ length: maxItems }, () => ({ x: 0, y: 0 })));
+        if (isOpen === undefined) {
+            setInternalOpen((prev) => !prev);
+        }
+        if (!open) setPaperOffsets(Array.from({ length: maxItems }, () => ({ x: 0, y: 0 })));
     };
 
     const handlePaperMouseMove = (e: React.MouseEvent<HTMLDivElement>, index: number) => {

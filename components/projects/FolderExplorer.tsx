@@ -71,6 +71,7 @@ const ProjectFolderCell = ({
                     color={isActive ? "#8b5cf6" : "#4f4f7a"}
                     size={1.15}
                     items={paperItems}
+                    isOpen={isActive}
                 />
             </div>
 
@@ -137,6 +138,11 @@ export const FolderExplorer = ({
 }: FolderExplorerProps) => {
     const { language } = useLanguage();
 
+    const chunks = [];
+    for (let i = 0; i < PROJECTS.length; i += 9) {
+        chunks.push(PROJECTS.slice(i, i + 9));
+    }
+
     return (
         <div className="w-full h-full flex flex-col overflow-hidden">
             {/* Header */}
@@ -151,20 +157,26 @@ export const FolderExplorer = ({
                 </span>
             </div>
 
-            {/* Folder grid — scrollable */}
-            <div className="flex-1 overflow-y-auto overflow-x-hidden pt-16 px-10 pb-10">
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8">
-                    {PROJECTS.map((project) => (
-                        <ProjectFolderCell
-                            key={project.id}
-                            project={project}
-                            isActive={project.id === activeProjectId}
-                            onSelectProject={onSelectProject}
-                            onSelectFile={onSelectFile}
-                            lang={language}
-                        />
-                    ))}
-                </div>
+            {/* Folder pages — horizontally scrollable grid chunks */}
+            <div className="flex-1 overflow-x-auto overflow-y-auto pt-10 px-4 pb-10 custom-scrollbar snap-x snap-mandatory flex flex-row">
+                {chunks.map((chunk, index) => (
+                    <div 
+                        key={index} 
+                        className="min-w-full shrink-0 snap-center snap-always grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8 content-start h-max px-6"
+                    >
+                        {chunk.map((project) => (
+                            <div key={project.id} className="w-full flex justify-center">
+                                <ProjectFolderCell
+                                    project={project}
+                                    isActive={project.id === activeProjectId}
+                                    onSelectProject={onSelectProject}
+                                    onSelectFile={onSelectFile}
+                                    lang={language}
+                                />
+                            </div>
+                        ))}
+                    </div>
+                ))}
             </div>
 
             {/* Footer hint */}

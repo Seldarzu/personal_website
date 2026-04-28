@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { Send, Linkedin, Github } from "lucide-react";
 
 export const ContactForm = () => {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -41,17 +41,25 @@ export const ContactForm = () => {
                         <div className="space-y-6">
                             <div className="text-xs font-bold tracking-widest text-muted uppercase">{t.contact.social}</div>
                             <div className="flex gap-6">
-                                <a href="https://linkedin.com/in/arzu-avcı/" target="_blank" className="hover:text-white transition-all scale-110"><Linkedin /></a>
-                                <a href="https://github.com/Seldarzu" target="_blank" className="hover:text-white transition-all scale-110"><Github /></a>
+                                <a href="https://linkedin.com/in/arzu-avcı/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-all scale-110"><Linkedin /></a>
+                                <a href="https://github.com/Seldarzu" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-all scale-110"><Github /></a>
                             </div>
 
-                            <div className="pt-6">
+                            <div className="pt-6 flex flex-wrap gap-4">
                                 <a
-                                    href="/Arzu_Selda_Avcı_cv_last_07_03.pdf"
+                                    href={language === "en" ? "/arzu_eng_cv.pdf" : "/Arzu_final_cv.pdf"}
                                     download
-                                    className="inline-flex items-center gap-4 px-10 py-5 border border-white/20 rounded-full uppercase tracking-widest text-xs font-bold hover:bg-white/10 transition-all"
+                                    className="inline-flex items-center gap-4 px-8 py-4 border border-white/20 rounded-full uppercase tracking-widest text-xs font-bold hover:bg-white/10 transition-all"
                                 >
                                     {t.hero.cv}
+                                </a>
+                                <a
+                                    href={language === "en" ? "/arzu_eng_cv.pdf" : "/Arzu_final_cv.pdf"}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-4 px-8 py-4 bg-white/10 border border-white/20 rounded-full uppercase tracking-widest text-xs font-bold hover:bg-white/20 transition-all"
+                                >
+                                    {t.hero.view_cv || (language === "en" ? "View CV" : "CV Görüntüle")}
                                 </a>
                             </div>
                         </div>

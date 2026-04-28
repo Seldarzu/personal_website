@@ -11,7 +11,8 @@ export const translations = {
             title: "Arzu Selda Avcı",
             subtitle: "Data Scientist & AI Researcher",
             cta: "View My Work",
-            cv: "Download CV"
+            cv: "Download CV",
+            view_cv: "View CV"
         },
         about: {
             title: "About Me",
@@ -60,8 +61,48 @@ export const translations = {
             title: "Projects",
             tech: "Technologies Used",
             problem: "Problem Solved",
-            github: "View on GitHub",
+            github: "View Project",
             items: [
+                {
+                    title: "CryptoFlow - Visual Pipeline Editor",
+                    description: "A node-based web application to visually connect and execute lightweight cryptographic algorithms (Grain-128 AEAD v2 and Xoodyak).",
+                    technologies: "React, TypeScript, FastAPI, C++, Python",
+                    problem_solved: "Made complex cryptographic algorithms accessible through an intuitive visual interface with real-time execution.",
+                    link: "https://github.com/Seldarzu",
+                    images: [
+                        { url: "/assets/projects/cryptoflow/encryption_template.png", title: "Encryption Template" },
+                        { url: "/assets/projects/cryptoflow/decryption_template.png", title: "Decryption Template" },
+                        { url: "/assets/projects/cryptoflow/KAT_tests.png", title: "KAT Verification" }
+                    ]
+                },
+                {
+                    title: "Seldarzu Travel AI",
+                    description: "An AI-powered, highly interactive travel assistant and map exploration web application with real-time geographic data.",
+                    technologies: "React 19, FastAPI, Python, Pandas, MapLibre GL, Google Maps API",
+                    problem_solved: "Transformed city exploration by using custom AI scoring to filter tourist traps and highlight authentic local gems.",
+                    link: "https://github.com/Seldarzu",
+                    images: [
+                        { url: "/assets/projects/arzu-travel-ai/deep_search_feature.png", title: "Deep Search" },
+                        { url: "/assets/projects/arzu-travel-ai/deep_search_result.png", title: "Search Results" },
+                        { url: "/assets/projects/arzu-travel-ai/first_research_page.png", title: "Explore Map" },
+                        { url: "/assets/projects/arzu-travel-ai/place_ranking_details_feature.png", title: "Place Details" }
+                    ]
+                },
+                {
+                    title: "Pinti - Personal Finance",
+                    description: "A dynamic, gamified wealth-building platform designed to make financial management an engaging, highly visual experience.",
+                    technologies: "Next.js, TailwindCSS, Framer Motion, GSAP",
+                    problem_solved: "Gamified personal finance to improve user engagement and make wealth tracking visually appealing and motivating.",
+                    link: "https://pinti.tresasoft.com/",
+                    images: [
+                        { url: "/assets/projects/pinti/landing_page_1.png", title: "Landing Page" },
+                        { url: "/assets/projects/pinti/dashboard.png", title: "Wealth Orbit Dashboard" },
+                        { url: "/assets/projects/pinti/analytics_feature.png", title: "Analytics" },
+                        { url: "/assets/projects/pinti/budget_management_feature.png", title: "Budget Management" },
+                        { url: "/assets/projects/pinti/goals_feature.png", title: "Goals" },
+                        { url: "/assets/projects/pinti/transactions_feature.png", title: "Transactions" }
+                    ]
+                },
                 {
                     title: "Traffic Insurance Quotation & Policy Platform",
                     description: "A modern, scalable platform for insurance agents to compare prices and issue policies with a single click.",
@@ -197,7 +238,8 @@ export const translations = {
             title: "Arzu Selda Avcı",
             subtitle: "Bilgisayar Mühendisi | Veri Bilimi ve YZ Meraklısı",
             cta: "Projelerimi Gör",
-            cv: "CV İndir"
+            cv: "CV İndir",
+            view_cv: "CV Görüntüle"
         },
         about: {
             title: "Hakkımda",
@@ -246,8 +288,48 @@ export const translations = {
             title: "Projeler",
             tech: "Kullanılan Teknolojiler",
             problem: "Çözülen Problem",
-            github: "GitHub'da Gör",
+            github: "Projeyi İncele",
             items: [
+                {
+                    title: "CryptoFlow - Görsel Pipeline Editörü",
+                    description: "Hafif şifreleme algoritmalarını görsel olarak bağlayıp çalıştırabileceğiniz node-tabanlı web uygulaması.",
+                    technologies: "React, TypeScript, FastAPI, C++, Python",
+                    problem_solved: "Karmaşık kriptografik algoritmaları, gerçek zamanlı çalışan görsel bir arayüz ile daha erişilebilir hale getirdi.",
+                    link: "https://github.com/Seldarzu",
+                    images: [
+                        { url: "/assets/projects/cryptoflow/encryption_template.png", title: "Şifreleme Şablonu" },
+                        { url: "/assets/projects/cryptoflow/decryption_template.png", title: "Şifre Çözme Şablonu" },
+                        { url: "/assets/projects/cryptoflow/KAT_tests.png", title: "KAT Doğrulaması" }
+                    ]
+                },
+                {
+                    title: "Seldarzu Travel AI",
+                    description: "Gerçek zamanlı coğrafi veriler kullanan, yapay zeka destekli, son derece etkileşimli bir seyahat asistanı ve harita uygulaması.",
+                    technologies: "React 19, FastAPI, Python, Pandas, MapLibre GL, Google Haritalar API",
+                    problem_solved: "Özel yapay zeka puanlamasıyla turistik tuzakları filtreleyip gerçek yerel mekanları öne çıkararak şehir keşfini dönüştürdü.",
+                    link: "https://github.com/Seldarzu",
+                    images: [
+                        { url: "/assets/projects/arzu-travel-ai/deep_search_feature.png", title: "Derin Tarama" },
+                        { url: "/assets/projects/arzu-travel-ai/deep_search_result.png", title: "Arama Sonuçları" },
+                        { url: "/assets/projects/arzu-travel-ai/first_research_page.png", title: "Harita Keşfi" },
+                        { url: "/assets/projects/arzu-travel-ai/place_ranking_details_feature.png", title: "Mekan Detayları" }
+                    ]
+                },
+                {
+                    title: "Pinti - Oyunlaştırılmış Kişisel Finans",
+                    description: "Finansal yönetimi ilgi çekici ve görsel bir deneyim haline getirmek için tasarlanmış dinamik, oyunlaştırılmış varlık yönetimi platformu.",
+                    technologies: "Next.js, TailwindCSS, Framer Motion, GSAP",
+                    problem_solved: "Kişisel finans takibini oyunlaştırarak kullanıcı etkileşimini artırdı ve varlık takibini motive edici hale getirdi.",
+                    link: "https://pinti.tresasoft.com/",
+                    images: [
+                        { url: "/assets/projects/pinti/landing_page_1.png", title: "Açılış Sayfası" },
+                        { url: "/assets/projects/pinti/dashboard.png", title: "Varlık Yörüngesi (Dashboard)" },
+                        { url: "/assets/projects/pinti/analytics_feature.png", title: "Analitik" },
+                        { url: "/assets/projects/pinti/budget_management_feature.png", title: "Bütçe Yönetimi" },
+                        { url: "/assets/projects/pinti/goals_feature.png", title: "Hedefler" },
+                        { url: "/assets/projects/pinti/transactions_feature.png", title: "İşlemler" }
+                    ]
+                },
                 {
                     title: "Trafik Sigortası Teklif & Poliçeleştirme Platformu",
                     description: "Sigorta acentelerinin fiyat karşılaştırması yapabileceği ve tek tıkla poliçe oluşturabileceği modern ve ölçeklenebilir bir platform.",

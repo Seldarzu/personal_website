@@ -59,8 +59,29 @@ const translations = {
             title: "Projects",
             tech: "Technologies Used",
             problem: "Problem Solved",
-            github: "View on GitHub",
+            github: "View Project",
             items: [
+                {
+                    title: "CryptoFlow - Visual Pipeline Editor",
+                    description: "A node-based web application to visually connect and execute lightweight cryptographic algorithms (Grain-128 AEAD v2 and Xoodyak).",
+                    technologies: "React, TypeScript, FastAPI, C++, Python",
+                    problem_solved: "Made complex cryptographic algorithms accessible through an intuitive visual interface with real-time execution.",
+                    link: "https://github.com/Seldarzu"
+                },
+                {
+                    title: "Seldarzu Travel AI",
+                    description: "An AI-powered, highly interactive travel assistant and map exploration web application with real-time geographic data.",
+                    technologies: "React 19, FastAPI, Python, Pandas, MapLibre GL, Google Maps API",
+                    problem_solved: "Transformed city exploration by using custom AI scoring to filter tourist traps and highlight authentic local gems.",
+                    link: "https://github.com/Seldarzu"
+                },
+                {
+                    title: "Pinti - Personal Finance",
+                    description: "A dynamic, gamified wealth-building platform designed to make financial management an engaging, highly visual experience.",
+                    technologies: "Next.js, TailwindCSS, Framer Motion, GSAP",
+                    problem_solved: "Gamified personal finance to improve user engagement and make wealth tracking visually appealing and motivating.",
+                    link: "https://pinti.tresasoft.com/"
+                },
                 {
                     title: "Traffic Insurance Quotation & Policy Platform",
                     description: "A modern, scalable platform for insurance agents to compare prices and issue policies with a single click.",
@@ -196,8 +217,29 @@ const translations = {
             title: "Projeler",
             tech: "Kullanılan Teknolojiler",
             problem: "Çözülen Problem",
-            github: "GitHub'da Gör",
+            github: "Projeyi İncele",
             items: [
+                {
+                    title: "CryptoFlow - Görsel Pipeline Editörü",
+                    description: "Hafif şifreleme algoritmalarını görsel olarak bağlayıp çalıştırabileceğiniz node-tabanlı web uygulaması.",
+                    technologies: "React, TypeScript, FastAPI, C++, Python",
+                    problem_solved: "Karmaşık kriptografik algoritmaları, gerçek zamanlı çalışan görsel bir arayüz ile daha erişilebilir hale getirdi.",
+                    link: "https://github.com/Seldarzu"
+                },
+                {
+                    title: "Seldarzu Travel AI",
+                    description: "Gerçek zamanlı coğrafi veriler kullanan, yapay zeka destekli, son derece etkileşimli bir seyahat asistanı ve harita uygulaması.",
+                    technologies: "React 19, FastAPI, Python, Pandas, MapLibre GL, Google Haritalar API",
+                    problem_solved: "Özel yapay zeka puanlamasıyla turistik tuzakları filtreleyip gerçek yerel mekanları öne çıkararak şehir keşfini dönüştürdü.",
+                    link: "https://github.com/Seldarzu"
+                },
+                {
+                    title: "Pinti - Oyunlaştırılmış Kişisel Finans",
+                    description: "Finansal yönetimi ilgi çekici ve görsel bir deneyim haline getirmek için tasarlanmış dinamik, oyunlaştırılmış varlık yönetimi platformu.",
+                    technologies: "Next.js, TailwindCSS, Framer Motion, GSAP",
+                    problem_solved: "Kişisel finans takibini oyunlaştırarak kullanıcı etkileşimini artırdı ve varlık takibini motive edici hale getirdi.",
+                    link: "https://pinti.tresasoft.com/"
+                },
                 {
                     title: "Trafik Sigortası Teklif & Poliçeleştirme Platformu",
                     description: "Sigorta acentelerinin fiyat karşılaştırması yapabileceği ve tek tıkla poliçe oluşturabileceği modern ve ölçeklenebilir bir platform.",
