@@ -9,7 +9,7 @@ export const translations = {
         },
         hero: {
             title: "Arzu Selda Avcı",
-            subtitle: "Data Scientist & AI Researcher",
+            subtitle: "Full-Stack & AI Engineer",
             cta: "View My Work",
             cv: "Download CV",
             view_cv: "View CV"
@@ -236,7 +236,7 @@ export const translations = {
         },
         hero: {
             title: "Arzu Selda Avcı",
-            subtitle: "Bilgisayar Mühendisi | Veri Bilimi ve YZ Meraklısı",
+            subtitle: "Bilgisayar Mühendisi | Full-Stack & Yapay Zeka",
             cta: "Projelerimi Gör",
             cv: "CV İndir",
             view_cv: "CV Görüntüle"
